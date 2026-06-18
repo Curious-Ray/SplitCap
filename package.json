@@ -1,0 +1,19 @@
+{
+  "name": "splitcap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Split mixed caption SRT files into per-speaker SRT files.",
+  "scripts": {
+    "check": "node --check web/app.js && node --check shared/splitcap-core.js && node --check tools/serve-web.mjs",
+    "preflight": "npm test && npm run check",
+    "test": "node tests/core.test.js",
+    "serve:web": "node tools/serve-web.mjs"
+  },
+  "keywords": [
+    "captions",
+    "srt",
+    "premiere",
+    "uxp"
+  ],
+  "license": "UNLICENSED"
+}

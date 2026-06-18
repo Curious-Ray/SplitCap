@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SplitCap</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SplitCap</p>
+          <h1>Caption splitter</h1>
+        </div>
+        <button class="secondary-button" id="resetButton" type="button" title="Reset">
+          Reset
+        </button>
+      </header>
+
+      <section class="workspace" aria-label="Caption splitting workspace">
+        <form class="input-panel" id="splitForm">
+          <div class="field">
+            <label for="sourceType">Speaker map</label>
+            <select id="sourceType">
+              <option value="auto">Auto detect</option>
+              <option value="json">JSON diarization</option>
+              <option value="csv">CSV transcript</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="sourceFile">Map file</label>
+            <input id="sourceFile" type="file" accept=".json,.csv,application/json,text/csv" />
+          </div>
+
+          <div class="field">
+            <label for="srtFiles">Caption files</label>
+            <input id="srtFiles" type="file" accept=".srt,text/plain" multiple />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="outputPrefix">Output prefix</label>
+              <input id="outputPrefix" type="text" placeholder="Auto" />
+            </div>
+            <div class="field compact">
+              <label for="csvFps">CSV fps</label>
+              <input id="csvFps" type="number" min="1" step="1" value="25" />
+            </div>
+          </div>
+
+          <button class="primary-button" type="submit">Split captions</button>
+          <p class="status" id="statusText" role="status">Ready</p>
+        </form>
+
+        <section class="result-panel" aria-label="Split results">
+          <div class="result-header">
+            <div>
+              <p class="eyebrow">Results</p>
+              <h2 id="summaryTitle">No files yet</h2>
+            </div>
+            <button class="secondary-button" id="downloadZipButton" type="button" disabled>
+              Download ZIP
+            </button>
+          </div>
+
+          <div class="stats-grid" id="statsGrid" aria-label="Summary statistics">
+            <div>
+              <span>Speakers</span>
+              <strong>0</strong>
+            </div>
+            <div>
+              <span>Blocks</span>
+              <strong>0</strong>
+            </div>
+            <div>
+              <span>Files</span>
+              <strong>0</strong>
+            </div>
+            <div>
+              <span>Fallbacks</span>
+              <strong>0</strong>
+            </div>
+          </div>
+
+          <div class="output-list" id="outputList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="../shared/splitcap-core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+node_modules/
+dist/
+
+# Local/private project artifacts
+*.docx
+*.zip
+*.ccx
+*.prproj
+adobe-uxp/
+docs/ADOBE_EXTENSION_NOTES.md
+Python Scripts/
+
+# Raw episode inputs and generated caption outputs can contain private transcript data.
+*.srt
+*.csv
+*.vtt
+*.ass
+*.json
+!package.json
+!package-lock.json
+
+# Common media files should stay outside the repository.
+*.mp4
+*.mov
+*.mxf
+*.mp3
+*.wav
+*.aif
+*.aiff
+
+# Local working folders for private test data.
+inputs/
+outputs/
+exports/
+private/
+local/
+
+.DS_Store
+Thumbs.db

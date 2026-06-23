@@ -8,12 +8,15 @@ Core app source:
 
 ```text
 index.html
+src/
 web/
 shared/
 tests/
 tools/
 docs/
 package.json
+package-lock.json
+tsconfig.json
 README.md
 .gitignore
 .gitattributes
@@ -30,6 +33,7 @@ Do not commit:
 Breakout_Caption_Workflow_Reference.docx
 files.zip
 node_modules/
+build/
 dist/
 adobe-uxp/
 docs/ADOBE_EXTENSION_NOTES.md
@@ -56,6 +60,8 @@ Raw diarization JSON files are ignored by default because they can contain episo
 
 ```text
 package.json
+package-lock.json
+tsconfig.json
 ```
 
 ## Before First Commit
@@ -72,7 +78,7 @@ Review `git status --short` carefully. If any real episode file appears, move it
 ## Suggested First Commit
 
 ```powershell
-git add .gitignore .gitattributes .nojekyll README.md package.json index.html web shared tests tools docs
+git add .gitignore .gitattributes .nojekyll README.md package.json package-lock.json tsconfig.json index.html src web shared tests tools docs
 git commit -m "Initial SplitCap web app"
 ```
 

@@ -6,13 +6,17 @@ SplitCap turns a mixed multi-speaker SRT file into separate per-speaker SRT file
 
 ```text
 SplitCap/
+  src/
+    shared/
+    web/
   shared/splitcap-core.js
   web/
   tests/
   docs/
 ```
 
-- `shared/splitcap-core.js`: reusable splitter engine with no external dependencies.
+- `src/`: TypeScript source of truth for the shared engine and browser app.
+- `shared/splitcap-core.js`: generated browser/Node splitter engine used by tests and GitHub Pages.
 - `web/`: static browser app for GitHub Pages or local use.
 - `adobe-uxp/`: local-only Premiere Pro UXP panel, ignored by Git so it does not go live on GitHub.
 - `tests/`: Node tests for the core parsing and splitting logic.
@@ -25,7 +29,7 @@ Before uploading, read:
 - `docs/GITHUB_REPO_CHECKLIST.md`
 - `docs/PRIVACY.md`
 
-The repository should contain the web app, shared splitting engine, tests, and documentation. The Adobe extension folder, real episode inputs, generated SRTs, Premiere projects, media files, `.docx` workflow references, zip files, packaged `.ccx` builds, and the original one-off Python scripts should stay local unless you intentionally want them public.
+The repository should contain the TypeScript source, generated static website files, tests, and documentation. The Adobe extension folder, real episode inputs, generated SRTs, Premiere projects, media files, `.docx` workflow references, zip files, packaged `.ccx` builds, and the original one-off Python scripts should stay local unless you intentionally want them public.
 
 Run the preflight check:
 
@@ -43,7 +47,7 @@ npm run preflight
 Then add only the public project files:
 
 ```powershell
-git add .gitignore .gitattributes .nojekyll README.md package.json index.html web shared tests tools docs
+git add .gitignore .gitattributes .nojekyll README.md package.json package-lock.json tsconfig.json index.html src web shared tests tools docs
 git commit -m "Initial SplitCap web app"
 ```
 
@@ -60,6 +64,7 @@ Folder: /root
 Run locally:
 
 ```powershell
+npm run build
 npm run serve:web
 ```
 
@@ -81,12 +86,10 @@ The Premiere Pro extension lives in `adobe-uxp/`, but that folder is ignored by 
 npm test
 ```
 
-Useful syntax check:
+Build and syntax check:
 
 ```powershell
-node --check web/app.js
-node --check shared/splitcap-core.js
-node --check tools/serve-web.mjs
+npm run check
 ```
 
 ## Input Formats

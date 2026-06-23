@@ -4,8 +4,9 @@
   "private": true,
   "description": "Split mixed caption SRT files into per-speaker SRT files.",
   "scripts": {
-    "check": "node --check web/app.js && node --check shared/splitcap-core.js && node --check tools/serve-web.mjs",
-    "preflight": "npm test && npm run check",
+    "build": "tsc -p tsconfig.json && node tools/copy-build.mjs",
+    "check": "npm run build && node --check web/app.js && node --check shared/splitcap-core.js && node --check tools/serve-web.mjs",
+    "preflight": "npm run check && npm test",
     "test": "node tests/core.test.js",
     "serve:web": "node tools/serve-web.mjs"
   },
@@ -15,5 +16,8 @@
     "premiere",
     "uxp"
   ],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
 }
